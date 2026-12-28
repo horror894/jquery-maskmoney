@@ -426,15 +426,17 @@
                         applyMask(e);
                     }
 
-                    if ($input.val() === "" && settings.allowEmpty) {
+                    var value = $input.val(),
+                        zero = setSymbol(getDefaultMask(), settings);
+                    if (value === "" && settings.allowEmpty) {
                         $input.val("");
-                    } else if ($input.val() === "" || $input.val() === setSymbol(getDefaultMask(), settings)) {
+                    } else if (value === "" || value === zero || (settings.allowNegative && value === "-" + zero)) {
                         if (!settings.allowZero) {
                             $input.val("");
                         } else if (!settings.affixesStay) {
                             $input.val(getDefaultMask());
                         } else {
-                            $input.val(setSymbol(getDefaultMask(), settings));
+                            $input.val(zero);
                         }
                     } else {
                         if (!settings.affixesStay) {
